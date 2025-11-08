@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Website Design - Mohith Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --whatsapp: #25d366;
+            --upi: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                left: 100%;
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 5rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group, .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover, .radio-item:hover {
+            background: #f1f5f9;
+        }
+
+        .checkbox-item input, .radio-item input {
+            width: auto;
+            margin-right: 0.8rem;
+        }
+
+        .checkbox-item.selected, .radio-item.selected {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--primary);
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .price-display h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .submit-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li i {
+            color: var(--success);
+            margin-right: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .social-link.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-link.facebook:hover {
+            background: #1877f2;
+        }
+
+        .social-link.twitter:hover {
+            background: #1da1f2;
+        }
+
+        .social-link.linkedin:hover {
+            background: #0077b5;
+        }
+
+        .social-link.youtube:hover {
+            background: #ff0000;
+        }
+
+        .social-link.github:hover {
+            background: #333;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: bottom 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Mohith Digital</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="custom.html">Custom Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Custom Website Design</h1>
+            <p>Create a stunning website that represents your brand and engages your audience</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2 class="section-title">Design Your Custom Website</h2>
+            <form id="websiteForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="website-type">Website Type</label>
+                    <select id="website-type" name="website-type" required>
+                        <option value="">Select Website Type</option>
+                        <option value="business">Business Website</option>
+                        <option value="portfolio">Portfolio Website</option>
+                        <option value="ecommerce">E-commerce Website</option>
+                        <option value="blog">Blog/News Website</option>
+                        <option value="nonprofit">Non-profit Website</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Design Style</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="modern" name="design-style" value="modern">
+                            <label for="modern">Modern & Minimalist</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="corporate" name="design-style" value="corporate">
+                            <label for="corporate">Corporate & Professional</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="creative" name="design-style" value="creative">
+                            <label for="creative">Creative & Artistic</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="bold" name="design-style" value="bold">
+                            <label for="bold">Bold & Colorful</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Color Scheme</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="blue" name="color-scheme" value="blue">
+                            <label for="blue">Blue Tones</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="green" name="color-scheme" value="green">
+                            <label for="green">Green Tones</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="purple" name="color-scheme" value="purple">
+                            <label for="purple">Purple Tones</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="monochrome" name="color-scheme" value="monochrome">
+                            <label for="monochrome">Monochrome</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Basic Features (Included in all packages)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="responsive" name="features" value="responsive" checked disabled>
+                            <label for="responsive">Responsive Design</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="seo" name="features" value="seo" checked disabled>
+                            <label for="seo">Basic SEO</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact" name="features" value="contact" checked disabled>
+                            <label for="contact">Contact Form</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="analytics" name="features" value="analytics" checked disabled>
+                            <label for="analytics">Google Analytics</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Advanced Features (Additional Cost)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="blog" name="advanced-features" value="blog" data-price="99">
+                            <label for="blog">Blog System (+$99)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gallery" name="advanced-features" value="gallery" data-price="79">
+                            <label for="gallery">Image Gallery (+$79)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="booking" name="advanced-features" value="booking" data-price="149">
+                            <label for="booking">Booking System (+$149)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="membership" name="advanced-features" value="membership" data-price="199">
+                            <label for="membership">Membership Area (+$199)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="forum" name="advanced-features" value="forum" data-price="179">
+                            <label for="forum">Forum/Community (+$179)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="multilingual" name="advanced-features" value="multilingual" data-price="249">
+                            <label for="multilingual">Multilingual Support (+$249)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="advanced-seo" name="advanced-features" value="advanced-seo" data-price="129">
+                            <label for="advanced-seo">Advanced SEO (+$129)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="live-chat" name="advanced-features" value="live-chat" data-price="89">
+                            <label for="live-chat">Live Chat Integration (+$89)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pages">Number of Pages</label>
+                    <select id="pages" name="pages" required>
+                        <option value="5">5 Pages (Basic)</option>
+                        <option value="10">10 Pages (Standard)</option>
+                        <option value="15">15 Pages (Premium)</option>
+                        <option value="20">20 Pages (Advanced)</option>
+                        <option value="custom">Custom (Specify Below)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="custom-pages">Custom Number of Pages (if selected above)</label>
+                    <input type="number" id="custom-pages" name="custom-pages" min="1" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">Preferred Timeline</label>
+                    <select id="timeline" name="timeline" required>
+                        <option value="">Select Timeline</option>
+                        <option value="standard">Standard (14 days)</option>
+                        <option value="expedited">Expedited (10 days) +$100</option>
+                        <option value="urgent">Urgent (7 days) +$200</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">Additional Requirements</label>
+                    <textarea id="requirements" name="requirements" placeholder="Please describe any specific requirements, features, or design preferences not mentioned above..."></textarea>
+                </div>
+
+                <div class="price-display">
+                    <h3>Estimated Price</h3>
+                    <div class="price-amount" id="price-amount">$599</div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Order Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">Website Design Packages</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <h3 class="feature-title">Basic Package</h3>
+                    <div class="feature-price">$599</div>
+                </div>
+                <div class="feature-content">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Up to 5 Pages</li>
+                        <li><i class="fas fa-check-circle"></i> Responsive Design</li>
+                        <li><i class="fas fa-check-circle"></i> Basic SEO</li>
+                        <li><i class="fas fa-check-circle"></i> Contact Form</li>
+                        <li><i class="fas fa-check-circle"></i> Google Analytics</li>
+                        <li><i class="fas fa-check-circle"></i> 14 Days Delivery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-header">
+                    <h3 class="feature-title">Standard Package</h3>
+                    <div class="feature-price">$899</div>
+                </div>
+                <div class="feature-content">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Up to 10 Pages</li>
+                        <li><i class="fas fa-check-circle"></i> Responsive Design</li>
+                        <li><i class="fas fa-check-circle"></i> Basic SEO</li>
+                        <li><i class="fas fa-check-circle"></i> Contact Form</li>
+                        <li><i class="fas fa-check-circle"></i> Google Analytics</li>
+                        <li><i class="fas fa-check-circle"></i> Blog System</li>
+                        <li><i class="fas fa-check-circle"></i> Image Gallery</li>
+                        <li><i class="fas fa-check-circle"></i> 14 Days Delivery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-header">
+                    <h3 class="feature-title">Premium Package</h3>
+                    <div class="feature-price">$1,299</div>
+                </div>
+                <div class="feature-content">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Up to 15 Pages</li>
+                        <li><i class="fas fa-check-circle"></i> Responsive Design</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced SEO</li>
+                        <li><i class="fas fa-check-circle"></i> Contact Form</li>
+                        <li><i class="fas fa-check-circle"></i> Google Analytics</li>
+                        <li><i class="fas fa-check-circle"></i> Blog System</li>
+                        <li><i class="fas fa-check-circle"></i> Image Gallery</li>
+                        <li><i class="fas fa-check-circle"></i> Booking System</li>
+                        <li><i class="fas fa-check-circle"></i> Live Chat Integration</li>
+                        <li><i class="fas fa-check-circle"></i> 10 Days Delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Mohith Digital</h3>
+                <p>Creating premium digital assets for professionals and businesses worldwide. Quality designs that make your brand stand out.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html#products">Products</a></p>
+                <p><a href="custom.html">Custom Orders</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>Email: hello@mohithdigital.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>WhatsApp: +91 7386895149</p>
+                <p>UPI: mohithdigital@ybl</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link github"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Mohith Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Price calculation
+            const basePrice = 599;
+            const priceDisplay = document.getElementById('price-amount');
+            const pagesSelect = document.getElementById('pages');
+            const customPagesInput = document.getElementById('custom-pages');
+            const timelineSelect = document.getElementById('timeline');
+            const advancedFeatures = document.querySelectorAll('input[name="advanced-features"]');
+            
+            function updatePrice() {
+                let totalPrice = basePrice;
+                
+                // Add pages cost
+                const pagesValue = pagesSelect.value;
+                if (pagesValue === '10') {
+                    totalPrice += 200;
+                } else if (pagesValue === '15') {
+                    totalPrice += 400;
+                } else if (pagesValue === '20') {
+                    totalPrice += 600;
+                } else if (pagesValue === 'custom' && customPagesInput.value) {
+                    const customPages = parseInt(customPagesInput.value);
+                    if (customPages > 5) {
+                        totalPrice += (customPages - 5) * 50;
+                    }
+                }
+                
+                // Add timeline cost
+                const timelineValue = timelineSelect.value;
+                if (timelineValue === 'expedited') {
+                    totalPrice += 100;
+                } else if (timelineValue === 'urgent') {
+                    totalPrice += 200;
+                }
+                
+                // Add advanced features cost
+                advancedFeatures.forEach(feature => {
+                    if (feature.checked) {
+                        totalPrice += parseInt(feature.getAttribute('data-price'));
+                    }
+                });
+                
+                priceDisplay.textContent = '$' + totalPrice.toLocaleString();
+            }
+            
+            // Enable custom pages input when "custom" is selected
+            pagesSelect.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customPagesInput.disabled = false;
+                    customPagesInput.required = true;
+                } else {
+                    customPagesInput.disabled = true;
+                    customPagesInput.required = false;
+                    customPagesInput.value = '';
+                }
+                updatePrice();
+            });
+            
+            // Update price when any option changes
+            timelineSelect.addEventListener('change', updatePrice);
+            customPagesInput.addEventListener('input', updatePrice);
+            advancedFeatures.forEach(feature => {
+                feature.addEventListener('change', updatePrice);
+            });
+            
+            // Toggle selection style for radio and checkbox items
+            document.querySelectorAll('.radio-item, .checkbox-item').forEach(item => {
+                const input = item.querySelector('input');
+                if (input) {
+                    input.addEventListener('change', function() {
+                        // For radio buttons, remove selected class from all items in the group
+                        if (input.type === 'radio') {
+                            document.querySelectorAll(`input[name="${input.name}"]`).forEach(radio => {
+                                radio.closest('.radio-item').classList.remove('selected');
+                            });
+                        }
+                        
+                        // Add selected class to the current item
+                        if (input.checked) {
+                            item.classList.add('selected');
+                        } else {
+                            item.classList.remove('selected');
+                        }
+                    });
+                }
+            });
+            
+            // Handle form submission
+            const form = document.getElementById('websiteForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
+                submitBtn.disabled = true;
+                
+                // Collect form data
+                const formData = new FormData(form);
+                const data = {};
+                
+                // Convert FormData to a plain object
+                for (let [key, value] of formData.entries()) {
+                    // For checkboxes, we need to handle multiple values
+                    if (key === 'advanced-features') {
+                        if (!data[key]) {
+                            data[key] = [];
+                        }
+                        data[key].push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+                
+                // Add the current price
+                data.price = document.getElementById('price-amount').textContent;
+                
+                // Send email notification (simulated)
+                setTimeout(() => {
+                    // In a real application, you would send this data to your server
+                    // which would then send you an email notification
+                    
+                    // For demonstration, we'll just show a success message
+                    showToast('Your website design request has been submitted successfully! We will contact you shortly.');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Reset price display
+                    document.getElementById('price-amount').textContent = '$599';
+                    
+                    // Reset selected styles
+                    document.querySelectorAll('.radio-item, .checkbox-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Reset button state
+                    submitBtn.textContent = originalBtnText;
+                    submitBtn.disabled = false;
+                    
+                    // Log the data (in a real app, this would be sent to a server)
+                    console.log('Form submitted with data:', data);
+                    
+                    // In a real implementation, you would use code like this to send the data to your server:
+                    /*
+                    fetch('https://your-server.com/api/website-order', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    })
+                    .then(response => response.json())
+                    .then(result => {
+                        showToast('Your website design request has been submitted successfully! We will contact you shortly.');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showToast('There was an error submitting your request. Please try again.');
+                    })
+                    .finally(() => {
+                        submitBtn.textContent = originalBtnText;
+                        submitBtn.disabled = false;
+                    });
+                    */
+                }, 1500);
+            });
+        });
+        
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

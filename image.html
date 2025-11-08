@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Mohith Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="css/product-details.css">
+    <script src="js/categories.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Mohith Digital</div>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Store
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Loading State -->
+        <div id="productContainer" class="loading">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="related-products" style="display: none;">
+            <h2 class="section-title">Related Products</h2>
+            <div class="related-products-grid" id="relatedProductsGrid"></div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img id="lightboxImage" class="lightbox-image" alt="Full size image">
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </main>
+
+    <script type="module">
+        import { 
+            getProductById, 
+            getRelatedProducts, 
+            getYoutubeId, 
+            getCurrencySymbol 
+        } from './js/product-manager.js';
+
+        // Get product ID from URL
+        function getProductIdFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+
+        // Display product details
+        let currentScreenshots = [];
+        function displayProduct(product) {
+            const container = document.getElementById('productContainer');
+
+            if (!product) {
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h2>Product Not Found</h2>
+                        <p>The product you're looking for doesn't exist or has been removed.</p>
+                        <a href="index.html" class="back-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Store
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            currentScreenshots = product.screenshots || [];
+
+            container.innerHTML = `
+                <div class="product-container">
+                    <div class="product-image-container">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        <img src="${product.image}" alt="${product.title}" class="product-image" onclick="openLightbox(this.src)">
+
+                        ${product.screenshots?.length > 0 ? `
+                            <div class="screenshots-section">
+                                <h2 class="screenshots-title">Screenshots</h2>
+                                <div class="screenshot-carousel">
+                                    <img src="${product.screenshots[0]}" alt="Screenshot 1" class="screenshot-main" onclick="openLightbox(this.src)">
+                                    <div class="screenshot-nav">
+                                        ${product.screenshots.map((url, index) => `
+                                            <img src="${url}" 
+                                                alt="Screenshot ${index + 1}" 
+                                                class="screenshot-thumb ${index === 0 ? 'active' : ''}"
+                                                onclick="showScreenshot(${index})">
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="product-details">
+                        <h1 class="product-title">${product.title}</h1>
+                        <span class="product-category">${(product.category || '').toUpperCase()}</span>
+                        
+                        ${product.features?.length > 0 ? `
+                            <ul class="features-list">
+                                ${product.features.map(feature => `
+                                    <li class="feature-item">
+                                        <i class="fas fa-check"></i> ${feature}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        ` : ''}
+
+                        <p class="product-description">${product.description}</p>
+                        
+                        ${product.longDescription ? `
+                            <div class="long-description">${product.longDescription}</div>
+                        ` : ''}
+
+                        <div class="product-price">
+                            ${getCurrencySymbol(product.priceType || 'USD')}${Number(product.price).toFixed(2)}
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart('${product.id}')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            ${product.category === 'logo' ? `
+                                <button class="custom-order-btn" onclick="goToCustomLogo('${product.id}')">
+                                    <i class="fas fa-pen-nib"></i> Customize
+                                </button>
+                            ` : `
+                                <button class="custom-order-btn" onclick="goToCustomOrder('${product.id}')">
+                                    <i class="fas fa-magic"></i> Custom Order
+                                </button>
+                            `}
+                        </div>
+
+                        ${product.youtubeUrl ? `
+                            <div class="video-preview">
+                                <h2 class="video-title">Preview Video</h2>
+                                <div class="video-container">
+                                    <iframe src="https://www.youtube.com/embed/${getYoutubeId(product.youtubeUrl)}"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Remove loading class
+            container.classList.remove('loading');
+        }
+
+        // Display related products
+        function displayRelatedProducts(products) {
+            const container = document.getElementById('relatedProductsGrid');
+            const section = container.closest('.related-products');
+            
+            if (!products?.length) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            container.innerHTML = products.map(product => `
+                <div class="related-product-card" onclick="goToProduct('${product.id}')">
+                    <img src="${product.image}" alt="${product.title}" class="related-product-image">
+                    <div class="related-product-info">
+                        <h3 class="related-product-title">${product.title}</h3>
+                        <div class="related-product-price">
+                            ${getCurrencySymbol(product.priceType || 'USD')}${Number(product.price).toFixed(2)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Helper functions are provided by `product-manager.js` (imported at top)
+
+        function showError(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = 'var(--danger)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Navigation functions
+        function goToProduct(id) {
+            window.location.href = `image.html?id=${id}`;
+        }
+
+        function goToCustomLogo(id) {
+            window.location.href = `custom.html?productId=${id}&type=logo`;
+        }
+
+        function goToCustomOrder(id) {
+            window.location.href = `custom.html?productId=${id}`;
+        }
+
+    // Screenshot handling
+    // `currentScreenshots` is declared near `displayProduct` and populated when a product is rendered
+        
+    function showScreenshot(index) {
+            if (!currentScreenshots?.length) return;
+            
+            const mainImg = document.querySelector('.screenshot-main');
+            const thumbs = document.querySelectorAll('.screenshot-thumb');
+            
+            mainImg.src = currentScreenshots[index];
+            thumbs.forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        // Lightbox functions
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImage');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Add to cart function
+        async function addToCart(productId) {
+            try {
+                const product = await getProductById(productId);
+                if (!product) {
+                    showError('Product not found');
+                    return;
+                }
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.id === productId);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                const toast = document.getElementById('toast');
+                toast.textContent = 'Product added to cart!';
+                toast.style.background = 'var(--success)';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                showError('Failed to add product to cart');
+            }
+        }
+
+        // Initialize page
+        async function initializePage() {
+            const productId = getProductIdFromURL();
+            if (!productId) {
+                document.getElementById('productContainer').innerHTML = `
+                    <div class="error-message">
+                        <h2>No Product Selected</h2>
+                        <p>Please select a product from the store.</p>
+                        <a href="index.html" class="back-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Store
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const product = await getProductById(productId);
+                if (product) {
+                    displayProduct(product);
+                    currentScreenshots = product.screenshots || [];
+                    const relatedProducts = await getRelatedProducts(product);
+                    displayRelatedProducts(relatedProducts);
+                } else {
+                    displayProduct(null);
+                }
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                showError('Failed to load product details');
+            }
+        }
+
+        // Add event listeners
+        document.addEventListener('keyup', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Initialize the page
+        initializePage();
+
+        // Make functions available globally
+        window.showScreenshot = showScreenshot;
+        window.openLightbox = openLightbox;
+        window.closeLightbox = closeLightbox;
+        window.addToCart = addToCart;
+        window.goToProduct = goToProduct;
+        window.goToCustomLogo = goToCustomLogo;
+        window.goToCustomOrder = goToCustomOrder;
+    </script>
+</body>
+</html>
